@@ -66,6 +66,7 @@ class AjaxLpathController extends BaseController
         if (!QuiztoolsHelper::validateRealSession()) {
             echo new JsonResponse([], 'getLpathData: Error 01', true);
             // ToDo: Logging?
+            jexit();
         }
 
 		$lpath = $this->input->post->get('lpath', [], 'array');

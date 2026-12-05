@@ -2,6 +2,17 @@
     <changelog>
         <element>pkg_quiztools</element>
         <type>package</type>
+        <version>1.5.3</version>
+        <security>
+            <item>A user could gain access to the questions for a paid quiz—or for a free quiz for which their attempts had been exhausted—by modifying the request parameters within a free quiz they were authorized to access.</item>
+            <item>In certain scenarios, a user could access the list of steps for a paid Learning Path by modifying the request parameters within a free Learning Path they were authorized to access.</item>
+            <item>A user who had purchased one Learning Path could, by modifying request parameters, gain access to a quiz belonging to a different, paid Learning Path.</item>
+            <item>A missing script interruption has been added for cases where a user session validation fails.</item>
+        </security>
+    </changelog>
+    <changelog>
+        <element>pkg_quiztools</element>
+        <type>package</type>
         <version>1.5.2</version>
         <fix>
             <item>Generating a PDF report for RTL languages.</item>
