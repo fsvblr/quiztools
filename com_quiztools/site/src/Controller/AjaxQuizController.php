@@ -66,6 +66,7 @@ class AjaxQuizController extends BaseController
         if (!QuiztoolsHelper::validateRealSession()) {
             echo new JsonResponse([], 'getQuizData: Error 01', true);
             // ToDo: Logging?
+            jexit();
         }
 
 		$quiz = $this->input->post->get('quiz', [], 'array');

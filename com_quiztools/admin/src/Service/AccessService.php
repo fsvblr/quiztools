@@ -87,16 +87,16 @@ class AccessService
         }
 
 		if (empty($pk)) {
-			$pk = $input->getInt('id');
-
-			if (empty($pk) && ($input->get('task') == 'ajaxQuiz.getQuizData')) {
+			if ($input->get('task') == 'ajaxQuiz.getQuizData') {
 				$ajaxData = $input->get('quiz', [], 'ARRAY');
 				$pk = !empty($ajaxData['id']) ? (int) $ajaxData['id'] : 0;
                 $order_id = isset($ajaxData['orderId']) ? (int) $ajaxData['orderId'] : 0;
                 $lp = !empty($ajaxData['lp']) ? json_decode($ajaxData['lp'], true) : [];
 
                 $this->ajaxQuizAction = !empty($ajaxData['action']) ? htmlspecialchars($ajaxData['action'], ENT_QUOTES, 'UTF-8') : null;
-			}
+			} else {
+                $pk = $input->getInt('id');
+            }
 		}
 
 		if (empty($pk)) {
@@ -489,12 +489,12 @@ class AccessService
         $input = $app->getInput();
 
         if (empty($pk)) {
-            $pk = $input->getInt('id');
-
-            if (empty($pk) && ($input->get('task') == 'ajaxLpath.getLpathData')) {
+            if ($input->get('task') == 'ajaxLpath.getLpathData') {
                 $ajaxData = $input->get('lpath', [], 'ARRAY');
                 $pk = !empty($ajaxData['id']) ? (int) $ajaxData['id'] : 0;
                 $order_id = isset($ajaxData['orderId']) ? (int) $ajaxData['orderId'] : 0;
+            } else {
+                $pk = $input->getInt('id');
             }
         }
 
@@ -908,6 +908,35 @@ class AccessService
         $db = Factory::getContainer()->get(DatabaseInterface::class);
 
         if (!empty($lpath_id)) {
+            // Check that this quiz is included in this LPath.
+            // To prevent a user who has purchased access to one LPath from taking a quiz belonging to a different LPath
+            // by swapping the `$lp['id']` value in the request.
+            $query = $db->createQuery();
+            $query->select($db->qn('lpath_items'))
+                ->from($db->qn('#__quiztools_lpaths'))
+                ->where($db->qn('id') . '=' . $db->q((int) $lpath_id));
+            $db->setQuery($query);
+            $items = $db->loadResult();
+
+            if (!empty($items)) {
+                $items = json_decode($items, true);
+            } else {
+                return false;
+            }
+
+            $quizInLp = false;
+            foreach ($items as $item) {
+                if ($item['type'] === 'q' && ((int) $item['quiz_id'] === (int) $quiz->id)) {
+                    $quizInLp = true;
+                    break;
+                }
+            }
+
+            if (!$quizInLp) {
+                return false;
+            }
+            // end
+
             // A quiz included in the Learning Path, loaded in an iframe
             $where = [
                 $db->qn('s.type') . '=' . $db->q('lpath'),

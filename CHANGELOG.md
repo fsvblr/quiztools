@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.3] - 2026-12-05
+
+### Fixed
+- **Improving security**:
+  - A user could gain access to the questions for a paid quiz—or for a free quiz for which their attempts had been exhausted—by modifying the request parameters within a free quiz they were authorized to access.
+  - In certain scenarios, a user could access the list of steps for a paid Learning Path by modifying the request parameters within a free Learning Path they were authorized to access.
+  - A user who had purchased one Learning Path could, by modifying request parameters, gain access to a quiz belonging to a different, paid Learning Path.
+  - A missing script interruption has been added for cases where a user session validation fails.
+
 ## [1.5.2] - 2026-11-19
 
 ### Added
