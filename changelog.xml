@@ -2,6 +2,14 @@
     <changelog>
         <element>pkg_quiztools</element>
         <type>package</type>
+        <version>1.5.4</version>
+        <security>
+            <item>A user could obtain a certificate or a PDF report for another user's quiz completion by modifying the task URL.</item>
+        </security>
+    </changelog>
+    <changelog>
+        <element>pkg_quiztools</element>
+        <type>package</type>
         <version>1.5.3</version>
         <security>
             <item>A user could gain access to the questions for a paid quiz—or for a free quiz for which their attempts had been exhausted—by modifying the request parameters within a free quiz they were authorized to access.</item>

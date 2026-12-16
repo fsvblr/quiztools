@@ -390,16 +390,17 @@ class AccessService
     /**
      * Checking the token to access the result.
      *
+     * @param int $resultIdFromRequest
      * @param string $tokenString
      * @return bool
      * @since 1.0.0
      */
-    public function checkResultToken($tokenString)
+    public function checkResultToken($resultIdFromRequest, $tokenString)
     {
         $filter = new InputFilter();
         $tokenString = $filter->clean($tokenString, 'BASE64');
 
-        if (empty($tokenString)) {
+        if (empty($tokenString) || empty((int) $resultIdFromRequest)) {
             return false;
         }
 
@@ -433,7 +434,7 @@ class AccessService
             $query->select($db->qn(['start_datetime', 'unique_id']))
                 ->from($db->qn('#__quiztools_results_quizzes'))
                 ->where($db->qn('id') . ' = :id')
-                ->bind(':id', $resultId, ParameterType::INTEGER);
+                ->bind(':id', $resultIdFromRequest, ParameterType::INTEGER);
             $db->setQuery($query);
             $result = $db->loadObject();
         } catch (\Exception) {
