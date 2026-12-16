@@ -73,7 +73,9 @@ class ResultController extends BaseController
      */
     public function getCertificate($result_id = null, $client = 'administrator')
     {
-        $this->checkToken('get');
+        if ($client !== 'site') {
+            $this->checkToken('get');
+        }
 
         $user = $this->app->getIdentity();
 
@@ -133,12 +135,15 @@ class ResultController extends BaseController
      * Get a PDF-file with the result.
      *
      * @param int|null $result_id
+     * @param string $client
      * @return void
      * @throws \Exception
      */
-    public function getPdf($result_id = null)
+    public function getPdf($result_id = null, $client = 'administrator')
     {
-        $this->checkToken('get');
+        if ($client !== 'site') {
+            $this->checkToken('get');
+        }
 
         $user = $this->app->getIdentity();
 

@@ -35,17 +35,23 @@ class ResultController extends BaseController
      */
     public function getPdf()
     {
-        $this->checkToken('get');
-
         $input = $this->input;
+
+        // Perhaps for future development? For example, an email with a link. =>
+        // The ability to copy and send a link to a PDF-report to a third party, with "&invite=1" appended to it.
+        $invite = $input->getInt('invite', 0);
+        if (!$invite) {
+            $this->checkToken('get');
+        }
+
         $resultId = $input->getInt('id', 0);
         $token = $input->getString('token');
 
-        $isAccess = HTMLHelper::getServiceRegistry()->getService('quiztoolsaccess')->checkResultToken($token);
+        $isAccess = HTMLHelper::getServiceRegistry()->getService('quiztoolsaccess')->checkResultToken($resultId, $token);
 
         if (empty($isAccess)) {
             $this->setRedirect(
-                Route::_('index.php', false),
+                Route::_(RouteHelper::getResultsRoute(), false),
                 Text::_('COM_QUIZTOOLS_RESULT_ERROR_ACCESS_TO_RESULT_BY_TOKEN'),
                 'warning'
             );
@@ -54,7 +60,7 @@ class ResultController extends BaseController
         }
 
         $adminResultController = $this->factory->createController('Result', 'Administrator', [], $this->app, $this->input);
-        $getPdf = $adminResultController->getPdf($resultId);
+        $getPdf = $adminResultController->getPdf($resultId, 'site');
 
         if (!$getPdf) {
             $this->setRedirect(Route::_(RouteHelper::getResultsRoute(), false));
@@ -71,17 +77,23 @@ class ResultController extends BaseController
      */
     public function getCertificate()
     {
-        $this->checkToken('get');
-
         $input = $this->input;
+
+        // Perhaps for future development? For example, an email with a link. =>
+        // The ability to copy and send a link to a certificate to a third party, with "&invite=1" appended to it.
+        $invite = $input->getInt('invite', 0);
+        if (!$invite) {
+            $this->checkToken('get');
+        }
+
         $resultId = $input->getInt('id', 0);
         $token = $input->getString('token');
 
-        $isAccess = HTMLHelper::getServiceRegistry()->getService('quiztoolsaccess')->checkResultToken($token);
+        $isAccess = HTMLHelper::getServiceRegistry()->getService('quiztoolsaccess')->checkResultToken($resultId, $token);
 
         if (empty($isAccess)) {
             $this->setRedirect(
-                Route::_('index.php', false),
+                Route::_(RouteHelper::getResultsRoute(), false),
                 Text::_('COM_QUIZTOOLS_RESULT_ERROR_ACCESS_TO_RESULT_BY_TOKEN'),
                 'warning'
             );

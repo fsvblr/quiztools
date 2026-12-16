@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.4] - 2026-12-16
+
+### Fixed
+- **Improving security**:
+  - A user could obtain a certificate or a PDF report for another user's quiz completion by modifying the task URL.
+
 ## [1.5.3] - 2026-12-05
 
 ### Fixed
