@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.5] - 2026-12-22
+
+### Fixed
+- **Improving security**:
+  - A user could obtain data regarding another user's quiz results by modifying the task's URL.
+- Loading the "khaled.alshamaa/ar-php" library for Arabic languages. It's used to generate a certificate.
+
 ## [1.5.4] - 2026-12-16
 
 ### Fixed

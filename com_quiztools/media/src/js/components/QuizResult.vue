@@ -14,6 +14,7 @@ const props = defineProps({
     resultQuizId: { type: Number, required: true, default: 0 },
     isLP: { type: Boolean, default: false },  // Learning Path
     lp: { type: Object, default: {} },
+    uniqueId: { type: String, required: true, default: '' },
 })
 
 const Joomla = inject('Joomla')
@@ -27,6 +28,7 @@ function fetchResultData(id) {
         const formData = new FormData()
         formData.append('quiz[id]', props.quizId)
         formData.append('quiz[resultQuizId]', id)
+        formData.append('quiz[uniqueId]', props.uniqueId)
         formData.append('quiz[action]', 'result')
         formData.append('quiz[isLP]', props.isLP)
         if (props.isLP === true) {
