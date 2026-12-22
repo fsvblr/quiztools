@@ -993,11 +993,20 @@ class AjaxQuizModel extends BaseDatabaseModel
     {
         $app = Factory::getApplication();
         $input = $app->getInput();
+        $filter = InputFilter::getInstance();
+        $user = $this->getCurrentUser();
 
         $data = $input->get('quiz', [], 'ARRAY');
         $resultQuizId = !empty($data['resultQuizId']) ? (int) $data['resultQuizId'] : 0;
         $isLP = isset($data['isLP']) ? filter_var($data['isLP'], FILTER_VALIDATE_BOOLEAN) : false;  // Learning Path
         $orderId = isset($data['orderId']) ? (int) $data['orderId'] : null;
+        $unique_id = isset($data['uniqueId'])
+            ? $filter->clean($data['uniqueId'], 'ALNUM')
+            : null;
+
+        if (empty($resultQuizId) || empty($unique_id)) {
+            throw new \Exception(Text::_('COM_QUIZTOOLS_QUIZ_ERROR_QUIZ_NOT_FOUND'));
+        }
 
         /** @var ResultModel $modelResult */
         $modelResult = $app->bootComponent('com_quiztools')->getMVCFactory()
@@ -1010,6 +1019,10 @@ class AjaxQuizModel extends BaseDatabaseModel
         $modelResult->setState('result.id', $resultQuizId);
         $modelResult->setState('result.layout', 'result');
         $result = $modelResult->getItem();
+
+        if (empty($result) || empty ($result->id) || ($result->unique_id != $unique_id) || ($result->user_id != $user->id)) {
+            throw new \Exception(Text::_('COM_QUIZTOOLS_QUIZ_ERROR_QUIZ_NOT_FOUND'));
+        }
 
         $return = [
             'html' => LayoutHelper::render('result', ['result' => $result, 'isLP' => $isLP, 'orderId' => $orderId]),

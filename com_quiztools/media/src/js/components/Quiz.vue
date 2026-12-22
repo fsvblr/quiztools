@@ -102,7 +102,14 @@
                 />
             </div>
         </div>
-        <QuizResult v-if="action === 'result'" :quizId="quiz.id" :resultQuizId="resultQuizId" :isLP="isLP" :lp="lp" />
+        <QuizResult
+            v-if="action === 'result'"
+            :quizId="quiz.id"
+            :resultQuizId="resultQuizId"
+            :isLP="isLP"
+            :lp="lp"
+            :uniqueId="uniqueId"
+        />
     </div>
 </template>
 
